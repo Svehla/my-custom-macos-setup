@@ -9,10 +9,15 @@
 
 ### installation
 
+Use [`Czech_Programmers_0.3.keylayout`](./Czech_Programmers_0.3.keylayout) from this folder.
+The original `0.2` file from the blog does not load on current macOS (Sonoma and newer):
+it has a typo (`first="1w97"`), a positive keyboard `id` (custom layouts must use a negative one)
+and XML ids that start with a digit or a symbol (`16c`, `984`, `≠`, `±`), which the stricter
+parser rejects. `0.3` is the same layout with only those ids fixed.
+
 Steps:
 
-- Download keyboard from the source above
-- Copy keyboard to `/Library/Keyboard Layouts/`
+- Copy `Czech_Programmers_0.3.keylayout` to `~/Library/Keyboard Layouts/` (or `/Library/Keyboard Layouts/` for all users)
 - find keyboard in system preference -> Language & Text -> Input Source
 - test `option + diacritics`
 
