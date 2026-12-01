@@ -43,7 +43,24 @@ I added these shortcuts:
 
 cmd+p > open keyboard shortcuts:
 
-## Cursor shortcuts
+## VS Code + Claude Code shortcuts (current)
+Actual config lives in [`keybindings.json`](./keybindings.json). Copy it to:
+
+```
+~/Library/Application Support/Code/User/keybindings.json
+```
+
+It's the Cursor config below ported to VS Code, with Cursor AI commands remapped to the Claude Code extension (`anthropic.claude-code`):
+
+| shortcut | action |
+|---|---|
+| `cmd+g` (editor / terminal) | Claude Code: Focus input |
+| `cmd+i` | Claude Code: Open |
+| `shift+cmd+w` | Claude Code: Add to Chat |
+| `cmd+h` | new terminal instance as an editor tab |
+| `shift+cmd+h` | toggle right (auxiliary) panel |
+
+## Cursor shortcuts (old)
 ```json
 // Place your key bindings in this file to overwrite the defaults
 [

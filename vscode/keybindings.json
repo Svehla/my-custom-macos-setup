@@ -1,0 +1,163 @@
+// Zkratky prenesene z https://github.com/Svehla/my-custom-macos-setup/tree/master/vscode
+// Cursor AI prikazy (aipopup / cursorai / composerMode / aichat) jsou prepsane na Claude Code extension.
+[
+	// ---------- obecne editor zkratky (1:1 z repa) ----------
+	{
+		"key": "cmd+d",
+		"command": "editor.action.copyLinesUpAction",
+		"when": "editorTextFocus && !editorReadonly"
+	},
+	{
+		"key": "shift+alt+up",
+		"command": "-editor.action.copyLinesUpAction",
+		"when": "editorTextFocus && !editorReadonly"
+	},
+	{
+		"key": "cmd+y",
+		"command": "redo",
+		"when": "textInputFocus && !editorReadonly"
+	},
+	{
+		"key": "shift+cmd+z",
+		"command": "-redo",
+		"when": "textInputFocus && !editorReadonly"
+	},
+	{
+		"key": "cmd+k cmd+7",
+		"command": "-editor.foldLevel7",
+		"when": "editorTextFocus"
+	},
+	{
+		"key": "cmd+b",
+		"command": "-extension.sayHello"
+	},
+	{
+		"key": "cmd+r cmd+r",
+		"command": "workbench.action.splitEditorRight"
+	},
+	{
+		"key": "shift+cmd+y",
+		"command": "workbench.action.terminal.toggleTerminal"
+	},
+	{
+		"key": "shift+cmd+z",
+		"command": "workbench.action.toggleZenMode"
+	},
+	{
+		"key": "cmd+9",
+		"command": "workbench.action.terminal.focus"
+	},
+	{
+		"key": "cmd+9",
+		"command": "workbench.action.focusActiveEditorGroup",
+		"when": "terminalFocus"
+	},
+	{
+		"key": "cmd+down cmd+down",
+		"command": "workbench.action.terminal.kill"
+	},
+	{
+		"key": "shift+alt+cmd+w",
+		"command": "workbench.action.closeWindow"
+	},
+	{
+		"key": "shift+cmd+w",
+		"command": "-workbench.action.closeWindow"
+	},
+	{
+		"key": "cmd+g",
+		"command": "editor.action.goToTypeDefinition"
+	},
+	// when i click to escape in the vim mode i don't want to lost focus for jupyter notebook
+	{
+		"key": "escape",
+		"command": "-notebook.cell.quitEdit",
+		"when": "inputFocus && notebookEditorFocused && vim.active && !editorHasSelection && !editorHoverVisible && vim.mode == 'Normal'"
+	},
+
+	// ---------- Cursor AI -> Claude Code ----------
+	// Cursor: cmd+g = aipopup.action.modal.generate (v editoru)
+	{
+		"key": "cmd+g",
+		"command": "claude-vscode.focus",
+		"when": "editorFocus"
+	},
+	// Cursor: cmd+g = cursorai.action.generateInTerminal (v terminalu)
+	{
+		"key": "cmd+g",
+		"command": "claude-vscode.focus",
+		"when": "terminalFocus"
+	},
+	// cmd+h = novy terminal jako editor tab (nova instance)
+	{
+		"key": "cmd+h",
+		"command": "workbench.action.createTerminalEditor"
+	},
+	// puvodne cmd+h cmd+h (chord by blokoval samostatne cmd+h) = toggle pravy (auxiliary) panel, kde zije i Claude Code sidebar
+	{
+		"key": "shift+cmd+h",
+		"command": "workbench.action.toggleAuxiliaryBar"
+	},
+	// Cursor: shift+cmd+w = aichat.fixerrormessage -> posle vyber/soubor do Claude chatu
+	{
+		"key": "shift+cmd+w",
+		"command": "claude-vscode.addToChat"
+	},
+	// Cursor: cmd+i = composerMode.agent -> otevre Claude Code
+	{
+		"key": "cmd+i",
+		"command": "claude-vscode.editor.openLast"
+	},
+
+	// ---------- uvolneni cmd+k chordu (1:1 z repa) ----------
+	{
+		"key": "cmd+k cmd+r",
+		"command": "-git.revertSelectedRanges",
+		"when": "editorTextFocus && !operationInProgress && resourceScheme == 'file'"
+	},
+	{
+		"key": "cmd+k alt+cmd+s",
+		"command": "-git.stageSelectedRanges",
+		"when": "editorTextFocus && !operationInProgress && resourceScheme == 'file'"
+	},
+	{
+		"key": "cmd+k cmd+n",
+		"command": "-git.unstageSelectedRanges",
+		"when": "editorTextFocus && isInDiffEditor && isInDiffRightEditor && !operationInProgress && resourceScheme == 'git'"
+	},
+	{
+		"key": "cmd+k v",
+		"command": "-markdown.showPreviewToSide",
+		"when": "!notebookEditorFocused && editorLangId == 'markdown'"
+	},
+	{
+		"key": "cmd+k m",
+		"command": "-notebook.cell.changeLanguage",
+		"when": "notebookCellEditable && notebookEditable && notebookEditorFocused"
+	},
+	{
+		"key": "cmd+k cmd+i",
+		"command": "-workbench.action.showHover",
+		"when": "!editorTextFocus"
+	},
+	{
+		"key": "cmd+k",
+		"command": "workbench.debug.panel.action.clearReplAction",
+		"when": "focusedView == 'workbench.panel.repl.view'"
+	},
+	{
+		"key": "cmd+k",
+		"command": "-workbench.debug.panel.action.clearReplAction",
+		"when": "focusedView == 'workbench.panel.repl.view'"
+	},
+	{
+		"key": "cmd+k",
+		"command": "workbench.action.terminal.clear",
+		"when": "terminalFocus && terminalHasBeenCreated && !accessibilityModeEnabled || terminalFocus && terminalProcessSupported && !accessibilityModeEnabled || accessibilityModeEnabled && accessibleViewIsShown && terminalHasBeenCreated && accessibleViewCurrentProviderId == 'terminal' || accessibilityModeEnabled && accessibleViewIsShown && terminalProcessSupported && accessibleViewCurrentProviderId == 'terminal'"
+	},
+	{
+		"key": "cmd+k",
+		"command": "-workbench.action.terminal.clear",
+		"when": "terminalFocus && terminalHasBeenCreated && !accessibilityModeEnabled || terminalFocus && terminalProcessSupported && !accessibilityModeEnabled || accessibilityModeEnabled && accessibleViewIsShown && terminalHasBeenCreated && accessibleViewCurrentProviderId == 'terminal' || accessibilityModeEnabled && accessibleViewIsShown && terminalProcessSupported && accessibleViewCurrentProviderId == 'terminal'"
+	}
+]
